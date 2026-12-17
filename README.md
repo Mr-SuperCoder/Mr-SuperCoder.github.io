@@ -2,7 +2,7 @@
 
 ### Mr-SuperCoder
 
-💻 Software Engineering Student  
+💻 Software Engineering Engineer 
 ⚛️ React & React Native Developer  
 🌐 Building Web & Mobile Applications  
 🚀 Learning Full-Stack Development  
