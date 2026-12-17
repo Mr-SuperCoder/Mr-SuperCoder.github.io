@@ -13,6 +13,7 @@
 
 - PHP
 - CodeIgniter
+- Laravel
 - Java
 - Springboot
 - React
