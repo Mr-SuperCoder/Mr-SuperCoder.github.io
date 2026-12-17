@@ -1119,7 +1119,7 @@ Delivered multiple production-ready software systems for businesses and NGOs inc
     </a>
 
     <script src="js/script.js">
-        // Mobile menu toggle
+       // Mobile menu toggle
 const menuIcon = document.getElementById('menu-icon');
 const navbar = document.querySelector('.navbar');
 
@@ -1157,6 +1157,18 @@ onScroll();
 
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Close the mobile menu on outside tap, Escape, or when resizing to desktop
+function closeMenu() {
+    navbar.classList.remove('active');
+    menuIcon.classList.add('bx-menu');
+    menuIcon.classList.remove('bx-x');
+}
+document.addEventListener('click', e => {
+    if (!navbar.contains(e.target) && !menuIcon.contains(e.target)) closeMenu();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+window.addEventListener('resize', () => { if (window.innerWidth > 992) closeMenu(); });
     </script>
 </body>
 </html>
