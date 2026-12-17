@@ -1118,6 +1118,45 @@ Delivered multiple production-ready software systems for businesses and NGOs inc
         <i class='bx bxl-whatsapp'></i>
     </a>
 
-    <script src="js/script.js"></script>
+    <script src="js/script.js">
+        // Mobile menu toggle
+const menuIcon = document.getElementById('menu-icon');
+const navbar = document.querySelector('.navbar');
+
+menuIcon.addEventListener('click', () => {
+    const open = navbar.classList.toggle('active');
+    menuIcon.classList.toggle('bx-x', open);
+    menuIcon.classList.toggle('bx-menu', !open);
+});
+
+// Close menu after choosing a link
+document.querySelectorAll('.navbar a').forEach(link => {
+    link.addEventListener('click', () => {
+        navbar.classList.remove('active');
+        menuIcon.classList.add('bx-menu');
+        menuIcon.classList.remove('bx-x');
+    });
+});
+
+// Highlight the nav link of the section in view
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.navbar a');
+const toTop = document.getElementById('to-top');
+
+function onScroll() {
+    const y = window.scrollY + 140;
+    sections.forEach(sec => {
+        if (y >= sec.offsetTop && y < sec.offsetTop + sec.offsetHeight) {
+            navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + sec.id));
+        }
+    });
+    toTop.classList.toggle('show', window.scrollY > 600);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>
