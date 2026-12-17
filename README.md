@@ -33,6 +33,7 @@
 
 - Building responsive web apps
 - Mobile app development
+- AI and Machine Learning
 - Improving backend skills
 - Creating professional portfolio projects
 
